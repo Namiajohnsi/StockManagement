@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <h4 class="text-white ps-3 mb-4">
+            <i class="bi bi-box-seam"></i> <span>StockFlow</span>
+        </h4>
+
+        <a href="adashboard.html" class="active"><i class="bi bi-speedometer2"></i> <span>Dashboard</span></a>
+        <a href="products.html"><i class="bi bi-box"></i> <span>Products</span></a>
+        <a href="stock.html"><i class="bi bi-archive"></i> <span>Stock Monitoring</span></a>
+        <a href="suppliers.html"><i class="bi bi-truck"></i> <span>Suppliers</span></a>
+        <a href="purchase.html"><i class="bi bi-cart-plus"></i> <span>Purchases</span></a>
+        <a href="sales.html"><i class="bi bi-graph-up"></i> <span>Sales</span></a>
+        <a href="reports.html"><i class="bi bi-bar-chart"></i> <span>Reports</span></a>
+
+        <div class="user-box text-white">
+            <small class="text-secondary">Signed in as</small>
+            <div id="sidebar-username" class="fw-bold">Admin</div>
+            <span id="sidebar-role" class="badge bg-primary mt-1">admin</span>
+            <div class="mt-3 border-top border-secondary pt-2">
+                <a href="#" onclick="logout()" class="text-danger text-decoration-none bg-transparent p-0 m-0 w-100">
+                    <i class="bi bi-box-arrow-right"></i> <span>Sign Out</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="toggle-btn" onclick="toggleSidebar()">
+            <i class="bi bi-chevron-left" id="toggleIcon"></i>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-1 fw-bold text-dark">Dashboard Overview</h2>
+                <p class="text-muted mb-0">Overview of your inventory system</p>
+            </div>
+            <div>
+                <span class="badge bg-white text-dark shadow-sm px-3 py-2 border"><i class="bi bi-clock"></i> <span
+                        id="clock"></span></span>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div
+                    class="card card-summary border-left-blue d-flex flex-row justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted text-uppercase fw-bold">Total Products</small>
+                        <h2 class="mb-0 fw-bold" id="dash-products">0</h2>
+                    </div>
+                    <div class="icon-container bg-primary bg-opacity-10 text-primary"><i class="bi bi-box"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div
+                    class="card card-summary border-left-green d-flex flex-row justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted text-uppercase fw-bold">Total Stock Units</small>
+                        <h2 class="mb-0 fw-bold" id="dash-stock-count">0</h2>
+                    </div>
+                    <div class="icon-container bg-success bg-opacity-10 text-success"><i class="bi bi-layers"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div
+                    class="card card-summary border-left-orange d-flex flex-row justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted text-uppercase fw-bold">Recent Transactions (30d)</small>
+                        <h2 class="mb-0 fw-bold" id="dash-transactions">0</h2>
+                    </div>
+                    <div class="icon-container bg-warning bg-opacity-10 text-warning"><i
+                            class="bi bi-arrow-left-right"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div
+                    class="card card-summary border-left-red d-flex flex-row justify-content-between align-items-center">
+                    <div>
+                        <small class="text-muted text-uppercase fw-bold">Low Stock Items</small>
+                        <h2 class="mb-0 fw-bold text-danger" id="dash-low-stock">0</h2>
+                    </div>
+                    <div class="icon-container bg-danger bg-opacity-10 text-danger"><i
+                            class="bi bi-exclamation-triangle"></i></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Main Actions -->
+            <div class="col-md-4">
+                <div class="section-card">
+                    <h5 class="fw-bold mb-4 text-dark border-bottom pb-2"><i
+                            class="bi bi-lightning-charge text-warning"></i> Quick Actions</h5>
+                    <button class="btn-action" onclick="window.location.href='products.html'"><i
+                            class="bi bi-plus-circle"></i> Add New Product</button>
+                    <button class="btn-action" onclick="window.location.href='purchase.html'"><i
+                            class="bi bi-cart-plus"></i> Record Purchase (Stock In)</button>
+                    <button class="btn-action" onclick="window.location.href='stock.html'"><i class="bi bi-eye"></i>
+                        View Stock Levels</button>
+                </div>
+            </div>
+
+            <!-- Recent Transactions Log -->
+            <div class="col-md-8">
+                <div class="section-card">
+                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="bi bi-clock-history text-secondary"></i> Recent
+                            Stock Movements</h5>
+                        <a href="reports.html" class="text-decoration-none small">View all logs</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-custom table-hover" id="recent-logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>Type</th>
+                                    <th>Ref ID</th>
+                                    <th>Qty</th>
+                                    <th>Logged By</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">Loading logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const auth = checkAuth('admin');
+            if (!auth) return;
+
+            setupSidebar(auth);
+
+            // Clock
+            setInterval(() => {
+                document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+            }, 1000);
+
+            loadDashboardStats();
+            loadRecentLogs();
+
+            // Poll for real-time updates every 3 seconds
+            setInterval(() => {
+                loadDashboardStats();
+                loadRecentLogs();
+            }, 3000);
+        });
+
+        async function loadDashboardStats() {
+            try {
+                // Updated Dashboard API logic via frontend aggregation because DashboardServlet hasn't been fully updated for total transactions yet.
+                // But we will use what it has and calculate the rest.
+                const dashRes = await apiCall('/dashboard');
+                if (dashRes && dashRes.ok) {
+                    document.getElementById('dash-products').innerText = dashRes.data.totalProducts || 0;
+                    document.getElementById('dash-low-stock').innerText = dashRes.data.lowStockCount || 0;
+                }
+
+                // Get total stock and transactions from products/logs APIs as fallback for now
+                const prodRes = await apiCall('/products');
+                if (prodRes && prodRes.ok) {
+                    const totalStock = prodRes.data.reduce((acc, p) => acc + p.stock, 0);
+                    document.getElementById('dash-stock-count').innerText = totalStock;
+                }
+
+                const logsRes = await apiCall('/stocklogs');
+                if (logsRes && logsRes.ok) {
+                    // simple metric: count all logs as transactions
+                    document.getElementById('dash-transactions').innerText = logsRes.data.length;
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        let lastLogsJSON = null;
+        async function loadRecentLogs() {
+            try {
+                const res = await apiCall('/stocklogs');
+
+                if (res && res.ok && res.data.length > 0) {
+                    const newJSON = JSON.stringify(res.data.slice(0, 5));
+                    if (newJSON === lastLogsJSON) return;
+                    lastLogsJSON = newJSON;
+
+                    const tbody = document.querySelector('#recent-logs-table tbody');
+                    tbody.innerHTML = '';
+                    // Take top 5 recent logs
+                    res.data.slice(0, 5).forEach(log => {
+                        const badgeClass = log.changeType === 'IN' ? 'bg-success bg-opacity-10 text-success border border-success' : 'bg-danger bg-opacity-10 text-danger border border-danger';
+                        const icon = log.changeType === 'IN' ? '↓' : '↑';
+
+                        tbody.innerHTML += `
+                        <tr>
+                            <td><small>${new Date(log.logDate).toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' })}</small></td>
+                            <td class="fw-bold">${log.productName || 'Unknown'}</td>
+                            <td><span class="badge rounded-pill ${badgeClass}">${icon} ${log.changeType}</span></td>
+                            <td><small class="text-muted fw-semibold">${log.referenceId}</small></td>
+                            <td>${log.quantity}</td>
+                            <td><small>${log.loggedByUsername || 'Admin'}</small></td>
+                        </tr>
+                    `;
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No recent stock movements found</td></tr>';
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

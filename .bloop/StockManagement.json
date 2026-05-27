@@ -1,0 +1,231 @@
+{
+    "version": "1.4.0",
+    "project": {
+        "name": "StockManagement",
+        "directory": "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl",
+        "workspaceDir": "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl",
+        "sources": [
+            "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl\\src"
+        ],
+        "dependencies": [
+            
+        ],
+        "classpath": [
+            "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl\\target\\classes",
+            "C:\\Users\\namia\\.m2\\repository\\javax\\servlet\\javax.servlet-api\\4.0.1\\javax.servlet-api-4.0.1.jar",
+            "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-databind\\2.15.2\\jackson-databind-2.15.2.jar",
+            "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-annotations\\2.15.2\\jackson-annotations-2.15.2.jar",
+            "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-core\\2.15.2\\jackson-core-2.15.2.jar",
+            "C:\\Users\\namia\\.m2\\repository\\org\\xerial\\sqlite-jdbc\\3.41.2.1\\sqlite-jdbc-3.41.2.1.jar",
+            "C:\\Users\\namia\\.m2\\repository\\com\\auth0\\java-jwt\\4.4.0\\java-jwt-4.4.0.jar",
+            "C:\\Users\\namia\\.m2\\repository\\org\\mindrot\\jbcrypt\\0.4\\jbcrypt-0.4.jar"
+        ],
+        "out": "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl\\target",
+        "classesDir": "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl\\target\\classes",
+        "resources": [
+            "C:\\Users\\namia\\OneDrive\\Desktop\\OOSE1\\OOSE impl\\OOSE impl\\src\\main\\resources"
+        ],
+        "java": {
+            "options": [
+                "-g",
+                "-target",
+                "11",
+                "-source",
+                "11",
+                "-encoding",
+                "UTF-8"
+            ]
+        },
+        "test": {
+            "frameworks": [
+                {
+                    "names": [
+                        "com.novocode.junit.JUnitFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "org.scalatest.tools.Framework",
+                        "org.scalatest.tools.ScalaTestFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "org.scalacheck.ScalaCheckFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "org.specs.runner.SpecsFramework",
+                        "org.specs2.runner.Specs2Framework",
+                        "org.specs2.runner.SpecsFramework"
+                    ]
+                },
+                {
+                    "names": [
+                        "utest.runner.Framework"
+                    ]
+                },
+                {
+                    "names": [
+                        "munit.Framework"
+                    ]
+                },
+                {
+                    "names": [
+                        "mill.testng.TestNGFramework"
+                    ]
+                }
+            ],
+            "options": {
+                "excludes": [
+                    
+                ],
+                "arguments": [
+                    {
+                        "args": [
+                            "-v",
+                            "-a"
+                        ],
+                        "framework": {
+                            "names": [
+                                "com.novocode.junit.JUnitFramework"
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "platform": {
+            "name": "jvm",
+            "config": {
+                "home": "C:\\Program Files\\Java\\jdk-17",
+                "options": [
+                    
+                ]
+            },
+            "mainClass": [
+                
+            ]
+        },
+        "resolution": {
+            "modules": [
+                {
+                    "organization": "com.fasterxml.jackson.core",
+                    "name": "jackson-core",
+                    "version": "2.15.2",
+                    "artifacts": [
+                        {
+                            "name": "jackson-core",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-core\\2.15.2\\jackson-core-2.15.2.jar"
+                        },
+                        {
+                            "name": "jackson-core",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-core\\2.15.2\\jackson-core-2.15.2-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.fasterxml.jackson.core",
+                    "name": "jackson-databind",
+                    "version": "2.15.2",
+                    "artifacts": [
+                        {
+                            "name": "jackson-databind",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-databind\\2.15.2\\jackson-databind-2.15.2.jar"
+                        },
+                        {
+                            "name": "jackson-databind",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-databind\\2.15.2\\jackson-databind-2.15.2-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.auth0",
+                    "name": "java-jwt",
+                    "version": "4.4.0",
+                    "artifacts": [
+                        {
+                            "name": "java-jwt",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\auth0\\java-jwt\\4.4.0\\java-jwt-4.4.0.jar"
+                        },
+                        {
+                            "name": "java-jwt",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\auth0\\java-jwt\\4.4.0\\java-jwt-4.4.0-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "com.fasterxml.jackson.core",
+                    "name": "jackson-annotations",
+                    "version": "2.15.2",
+                    "artifacts": [
+                        {
+                            "name": "jackson-annotations",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-annotations\\2.15.2\\jackson-annotations-2.15.2.jar"
+                        },
+                        {
+                            "name": "jackson-annotations",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\com\\fasterxml\\jackson\\core\\jackson-annotations\\2.15.2\\jackson-annotations-2.15.2-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.xerial",
+                    "name": "sqlite-jdbc",
+                    "version": "3.41.2.1",
+                    "artifacts": [
+                        {
+                            "name": "sqlite-jdbc",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\org\\xerial\\sqlite-jdbc\\3.41.2.1\\sqlite-jdbc-3.41.2.1.jar"
+                        },
+                        {
+                            "name": "sqlite-jdbc",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\org\\xerial\\sqlite-jdbc\\3.41.2.1\\sqlite-jdbc-3.41.2.1-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "org.mindrot",
+                    "name": "jbcrypt",
+                    "version": "0.4",
+                    "artifacts": [
+                        {
+                            "name": "jbcrypt",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\org\\mindrot\\jbcrypt\\0.4\\jbcrypt-0.4.jar"
+                        },
+                        {
+                            "name": "jbcrypt",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\org\\mindrot\\jbcrypt\\0.4\\jbcrypt-0.4-sources.jar"
+                        }
+                    ]
+                },
+                {
+                    "organization": "javax.servlet",
+                    "name": "javax.servlet-api",
+                    "version": "4.0.1",
+                    "artifacts": [
+                        {
+                            "name": "javax.servlet-api",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\javax\\servlet\\javax.servlet-api\\4.0.1\\javax.servlet-api-4.0.1.jar"
+                        },
+                        {
+                            "name": "javax.servlet-api",
+                            "classifier": "sources",
+                            "path": "C:\\Users\\namia\\.m2\\repository\\javax\\servlet\\javax.servlet-api\\4.0.1\\javax.servlet-api-4.0.1-sources.jar"
+                        }
+                    ]
+                }
+            ]
+        },
+        "tags": [
+            "library"
+        ]
+    }
+}

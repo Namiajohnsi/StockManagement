@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Product - ECommerce</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+background: linear-gradient(180deg, #0d1b2a, #1b263b);
+  color:white;
+}
+
+header{
+  background:#111;
+  padding:15px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+}
+
+nav{
+  display:flex;
+  overflow-x:auto;
+  background:#222;
+}
+
+nav button{
+  flex:1;
+  padding:15px;
+  background:none;
+  border:none;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+nav button:hover{
+  background:#2563eb;
+}
+
+/* CAROUSEL */
+
+
+/* PRODUCTS */
+.products{
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  color:black;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  box-shadow:0 4px 8px rgba(0,0,0,0.4);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:scale(1.05);
+}
+
+.card img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.card button{
+  background:#2a5298;
+  color:white;
+  border:none;
+  padding:8px;
+  margin-top:5px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.card button:hover{
+  background:#ff9800;
+}
+
+#cartPage, #detailsPage{
+  display:none;
+  padding:20px;
+}
+
+input, select{
+  width:100%;
+  padding:8px;
+  margin:8px 0;
+}
+
+.confirm-btn{
+  background:green;
+  color:white;
+  padding:10px;
+  border:none;
+  cursor:pointer;
+}
+/* BEAUTIFUL CAROUSEL */
+.carousel{
+  width:100%;
+  height:320px;
+  overflow:hidden;
+  position:relative;
+}
+
+.slides{
+  position:relative;
+  width:100%;
+  height:100%;
+}
+
+.slides img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0;
+  animation:fade 16s infinite;
+  transition:transform 1s ease;
+}
+
+.slides img:nth-child(1){ animation-delay:0s; }
+.slides img:nth-child(2){ animation-delay:4s; }
+.slides img:nth-child(3){ animation-delay:8s; }
+.slides img:nth-child(4){ animation-delay:12s; }
+
+@keyframes fade{
+  0%{ opacity:0; transform:scale(1); }
+  5%{ opacity:1; transform:scale(1.05); }
+  25%{ opacity:1; }
+  30%{ opacity:0; }
+  100%{ opacity:0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>PRODUCTS</header>
+
+<!-- CAROUSEL -->
+<div class="carousel">
+  <div class="slides">
+    <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=1200" />
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1200" />
+    <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=1200" />
+    <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=1200" />
+  </div>
+</div>
+<nav>
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('fashion')">Fashion</button>
+<button onclick="filterProducts('electronics')">Electronics</button>
+<button onclick="filterProducts('groceries')">Groceries</button>
+<button onclick="filterProducts('beauty')">Beauty</button>
+<button onclick="filterProducts('books')">Books</button>
+<button onclick="filterProducts('home')">Home</button>
+<button onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</nav>
+
+<!-- PRODUCTS -->
+<div class="products" id="productList">
+
+<!-- FASHION (6) -->
+<div class="card fashion">
+<img src="https://source.unsplash.com/200x200/?dress">
+<h4>Women's Dress</h4>
+<p>₹1000</p>
+<button onclick="addToCart('Women Dress',1000)">Add to Cart</button>
+</div>
+
+<div class="card fashion">
+<img src="https://source.unsplash.com/200x200/?shirt">
+<h4>Men Shirt</h4>
+<p>₹1200</p>
+<button onclick="addToCart('Men Shirt',1200)">Add to Cart</button>
+</div>
+
+<div class="card fashion">
+<img src="https://source.unsplash.com/200x200/?jeans">
+<h4>Jeans</h4>
+<p>₹1500</p>
+<button onclick="addToCart('Jeans',1500)">Add to Cart</button>
+</div>
+
+<div class="card fashion">
+<img src="https://source.unsplash.com/200x200/?kids,clothes">
+<h4>Kids Wear</h4>
+<p>₹800</p>
+<button onclick="addToCart('Kids Wear',800)">Add to Cart</button>
+</div>
+
+<div class="card fashion">
+<img src="https://source.unsplash.com/200x200/?watch">
+<h4>Watch</h4>
+<p>₹2000</p>
+<button onclick="addToCart('Watch',2000)">Add to Cart</button>
+</div>
+
+<div class="card fashion">
+<img src="https://source.unsplash.com/200x200/?bag">
+<h4>Hand Bag</h4>
+<p>₹1800</p>
+<button onclick="addToCart('Hand Bag',1800)">Add to Cart</button>
+</div>
+
+
+<!-- ELECTRONICS (6) -->
+<div class="card electronics">
+<img src="https://source.unsplash.com/200x200/?mobile">
+<h4>Mobile Phone</h4>
+<p>₹15000</p>
+<button onclick="addToCart('Mobile Phone',15000)">Add to Cart</button>
+</div>
+
+<div class="card electronics">
+<img src="https://source.unsplash.com/200x200/?laptop">
+<h4>Laptop</h4>
+<p>₹45000</p>
+<button onclick="addToCart('Laptop',45000)">Add to Cart</button>
+</div>
+
+<div class="card electronics">
+<img src="https://source.unsplash.com/200x200/?headphones">
+<h4>Headphones</h4>
+<p>₹3000</p>
+<button onclick="addToCart('Headphones',3000)">Add to Cart</button>
+</div>
+
+<div class="card electronics">
+<img src="https://source.unsplash.com/200x200/?smartwatch">
+<h4>Smart Watch</h4>
+<p>₹5000</p>
+<button onclick="addToCart('Smart Watch',5000)">Add to Cart</button>
+</div>
+
+<div class="card electronics">
+<img src="https://source.unsplash.com/200x200/?tablet">
+<h4>Tablet</h4>
+<p>₹20000</p>
+<button onclick="addToCart('Tablet',20000)">Add to Cart</button>
+</div>
+
+<div class="card electronics">
+<img src="https://source.unsplash.com/200x200/?camera">
+<h4>Camera</h4>
+<p>₹35000</p>
+<button onclick="addToCart('Camera',35000)">Add to Cart</button>
+</div>
+
+
+<!-- GROCERIES (6) -->
+<div class="card groceries">
+<img src="https://source.unsplash.com/200x200/?vegetables">
+<h4>Vegetables</h4>
+<p>₹200</p>
+<button onclick="addToCart('Vegetables',200)">Add to Cart</button>
+</div>
+
+<div class="card groceries">
+<img src="https://source.unsplash.com/200x200/?fruits">
+<h4>Fruits</h4>
+<p>₹300</p>
+<button onclick="addToCart('Fruits',300)">Add to Cart</button>
+</div>
+
+<div class="card groceries">
+<img src="https://source.unsplash.com/200x200/?rice">
+<h4>Rice</h4>
+<p>₹1000</p>
+<button onclick="addToCart('Rice',1000)">Add to Cart</button>
+</div>
+
+<div class="card groceries">
+<img src="https://source.unsplash.com/200x200/?oil">
+<h4>Cooking Oil</h4>
+<p>₹150</p>
+<button onclick="addToCart('Cooking Oil',150)">Add to Cart</button>
+</div>
+
+<div class="card groceries">
+<img src="https://source.unsplash.com/200x200/?masala">
+<h4>Masala</h4>
+<p>₹100</p>
+<button onclick="addToCart('Masala',100)">Add to Cart</button>
+</div>
+
+<div class="card groceries">
+<img src="https://source.unsplash.com/200x200/?cleaning">
+<h4>Cleaning Liquid</h4>
+<p>₹250</p>
+<button onclick="addToCart('Cleaning Liquid',250)">Add to Cart</button>
+</div>
+
+
+<!-- BEAUTY (6) -->
+<div class="card beauty">
+<img src="https://source.unsplash.com/200x200/?makeup">
+<h4>Makeup Kit</h4>
+<p>₹2500</p>
+<button onclick="addToCart('Makeup Kit',2500)">Add to Cart</button>
+</div>
+
+<div class="card beauty">
+<img src="https://source.unsplash.com/200x200/?skincare">
+<h4>Skin Care</h4>
+<p>₹1500</p>
+<button onclick="addToCart('Skin Care',1500)">Add to Cart</button>
+</div>
+
+<div class="card beauty">
+<img src="https://source.unsplash.com/200x200/?haircare">
+<h4>Hair Care</h4>
+<p>₹1200</p>
+<button onclick="addToCart('Hair Care',1200)">Add to Cart</button>
+</div>
+
+<div class="card beauty">
+<img src="https://source.unsplash.com/200x200/?perfume">
+<h4>Perfume</h4>
+<p>₹1800</p>
+<button onclick="addToCart('Perfume',1800)">Add to Cart</button>
+</div>
+
+<div class="card beauty">
+<img src="https://source.unsplash.com/200x200/?lipstick">
+<h4>Lipstick</h4>
+<p>₹700</p>
+<button onclick="addToCart('Lipstick',700)">Add to Cart</button>
+</div>
+
+<div class="card beauty">
+<img src="https://source.unsplash.com/200x200/?cosmetics">
+<h4>Cosmetics Set</h4>
+<p>₹3000</p>
+<button onclick="addToCart('Cosmetics Set',3000)">Add to Cart</button>
+</div>
+
+
+<!-- BOOKS (6) -->
+<div class="card books">
+<img src="https://source.unsplash.com/200x200/?book">
+<h4>Programming Book</h4>
+<p>₹800</p>
+<button onclick="addToCart('Programming Book',800)">Add to Cart</button>
+</div>
+
+<div class="card books">
+<img src="https://source.unsplash.com/200x200/?novel">
+<h4>Novel</h4>
+<p>₹600</p>
+<button onclick="addToCart('Novel',600)">Add to Cart</button>
+</div>
+
+<div class="card books">
+<img src="https://source.unsplash.com/200x200/?ebook">
+<h4>E-Book</h4>
+<p>₹400</p>
+<button onclick="addToCart('E-Book',400)">Add to Cart</button>
+</div>
+
+<div class="card books">
+<img src="https://source.unsplash.com/200x200/?course">
+<h4>Online Course</h4>
+<p>₹5000</p>
+<button onclick="addToCart('Online Course',5000)">Add to Cart</button>
+</div>
+
+<div class="card books">
+<img src="https://source.unsplash.com/200x200/?software">
+<h4>Software</h4>
+<p>₹7000</p>
+<button onclick="addToCart('Software',7000)">Add to Cart</button>
+</div>
+
+<div class="card books">
+<img src="https://source.unsplash.com/200x200/?education">
+<h4>Education Guide</h4>
+<p>₹900</p>
+<button onclick="addToCart('Education Guide',900)">Add to Cart</button>
+</div>
+
+
+<!-- HOME (6 without Sofa) -->
+<div class="card home">
+<img src="https://source.unsplash.com/200x200/?chair">
+<h4>Chair</h4>
+<p>₹3000</p>
+<button onclick="addToCart('Chair',3000)">Add to Cart</button>
+</div>
+
+<div class="card home">
+<img src="https://source.unsplash.com/200x200/?table">
+<h4>Table</h4>
+<p>₹5000</p>
+<button onclick="addToCart('Table',5000)">Add to Cart</button>
+</div>
+
+<div class="card home">
+<img src="https://source.unsplash.com/200x200/?bed">
+<h4>Bed</h4>
+<p>₹15000</p>
+<button onclick="addToCart('Bed',15000)">Add to Cart</button>
+</div>
+
+<div class="card home">
+<img src="https://source.unsplash.com/200x200/?lamp">
+<h4>Lamp</h4>
+<p>₹1200</p>
+<button onclick="addToCart('Lamp',1200)">Add to Cart</button>
+</div>
+
+<div class="card home">
+<img src="https://source.unsplash.com/200x200/?curtains">
+<h4>Curtains</h4>
+<p>₹2500</p>
+<button onclick="addToCart('Curtains',2500)">Add to Cart</button>
+</div>
+
+<div class="card home">
+<img src="https://source.unsplash.com/200x200/?kitchen">
+<h4>Kitchen Set</h4>
+<p>₹8000</p>
+<button onclick="addToCart('Kitchen Set',8000)">Add to Cart</button>
+</div>
+
+</div>
+
+<!-- CART -->
+<div id="cartPage">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<h3>Total: ₹<span id="totalPrice">0</span></h3>
+<button class="confirm-btn" onclick="openDetails()">Confirm Order</button>
+</div>
+
+<!-- DETAILS -->
+<div id="detailsPage">
+<h2>Enter Details</h2>
+<input type="text" id="name" placeholder="Your Name">
+<input type="text" id="address" placeholder="Your Address">
+<input type="number" id="quantity" value="1">
+<select id="payment">
+<option>Online Payment</option>
+<option>Cash on Delivery</option>
+</select>
+<button class="confirm-btn" onclick="submitOrder()">Submit</button>
+</div>
+
+<script>
+let cart=[];
+let total=0;
+
+function filterProducts(category){
+document.getElementById('cartPage').style.display='none';
+document.getElementById('detailsPage').style.display='none';
+
+let cards=document.querySelectorAll('.card');
+
+cards.forEach(card=>{
+if(category=="all"){
+card.style.display="block";
+}
+else{
+card.style.display=card.classList.contains(category) ? "block" : "none";
+}
+});
+}
+
+function addToCart(name,price){
+cart.push({name,price});
+total+=price;
+document.getElementById("cartCount").innerText=cart.length;
+alert(name+" added to cart");
+}
+
+function openCart(){
+document.getElementById('productList').style.display='none';  // 👈 Hide products
+document.getElementById('cartPage').style.display='block';
+document.getElementById('detailsPage').style.display='none';
+
+let items="";
+cart.forEach(item=>{
+items+=`<p>${item.name} - ₹${item.price}</p>`;
+});
+document.getElementById("cartItems").innerHTML=items;
+document.getElementById("totalPrice").innerText=total;
+}
+
+function openDetails(){
+document.getElementById('cartPage').style.display='none';
+document.getElementById('detailsPage').style.display='block';
+}
+
+function submitOrder(){
+let name=document.getElementById("name").value;
+let address=document.getElementById("address").value;
+let quantity=document.getElementById("quantity").value;
+let payment=document.getElementById("payment").value;
+
+let finalTotal=total*quantity;
+
+alert("Order Successful!\n\nName: "+name+
+"\nAddress: "+address+
+"\nItems: "+cart.length+
+"\nQuantity: "+quantity+
+"\nTotal: ₹"+finalTotal+
+"\nPayment: "+payment);
+
+location.reload();
+}
+</script>
+
+</body>
+</html>
+
+
+

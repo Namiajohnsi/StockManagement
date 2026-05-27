@@ -1,0 +1,99 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.stock:StockManagement >----------------------
+[INFO] Building StockManagement 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ StockManagement ---
+[INFO] Deleting D:\OOSE1\OOSE impl\OOSE impl\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ StockManagement ---
+[INFO] skip non existing resourceDirectory D:\OOSE1\OOSE impl\OOSE impl\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ StockManagement ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 18 source files with javac [debug target 11] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[3,21] package com.auth0.jwt does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[4,32] package com.auth0.jwt.algorithms does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[5,32] package com.auth0.jwt.interfaces does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[20,19] cannot find symbol
+  symbol:   class DecodedJWT
+  location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/filter/AuthFilter.java:[4,32] package com.auth0.jwt.interfaces does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[7,27] package org.mindrot.jbcrypt does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[13,16] cannot find symbol
+  symbol:   variable JWT
+  location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[17,23] cannot find symbol
+  symbol:   variable Algorithm
+  location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[21,16] cannot find symbol
+  symbol:   variable JWT
+  location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[21,28] cannot find symbol
+  symbol:   variable Algorithm
+  location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/filter/AuthFilter.java:[34,13] cannot find symbol
+  symbol:   class DecodedJWT
+  location: class com.stock.filter.AuthFilter
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[45,21] cannot find symbol
+  symbol:   variable BCrypt
+  location: class com.stock.servlet.AuthServlet
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[69,25] cannot find symbol
+  symbol:   variable BCrypt
+  location: class com.stock.servlet.AuthServlet
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[69,62] cannot find symbol
+  symbol:   variable BCrypt
+  location: class com.stock.servlet.AuthServlet
+[INFO] 14 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.784 s
+[INFO] Finished at: 2026-03-06T01:25:55+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project StockManagement: Compilation failure: Compilation failure: 
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[3,21] package com.auth0.jwt does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[4,32] package com.auth0.jwt.algorithms does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[5,32] package com.auth0.jwt.interfaces does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[20,19] cannot find symbol
+[ERROR]   symbol:   class DecodedJWT
+[ERROR]   location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/filter/AuthFilter.java:[4,32] package com.auth0.jwt.interfaces does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[7,27] package org.mindrot.jbcrypt does not exist
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[13,16] cannot find symbol
+[ERROR]   symbol:   variable JWT
+[ERROR]   location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[17,23] cannot find symbol
+[ERROR]   symbol:   variable Algorithm
+[ERROR]   location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[21,16] cannot find symbol
+[ERROR]   symbol:   variable JWT
+[ERROR]   location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/util/JwtUtil.java:[21,28] cannot find symbol
+[ERROR]   symbol:   variable Algorithm
+[ERROR]   location: class com.stock.util.JwtUtil
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/filter/AuthFilter.java:[34,13] cannot find symbol
+[ERROR]   symbol:   class DecodedJWT
+[ERROR]   location: class com.stock.filter.AuthFilter
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[45,21] cannot find symbol
+[ERROR]   symbol:   variable BCrypt
+[ERROR]   location: class com.stock.servlet.AuthServlet
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[69,25] cannot find symbol
+[ERROR]   symbol:   variable BCrypt
+[ERROR]   location: class com.stock.servlet.AuthServlet
+[ERROR] /D:/OOSE1/OOSE impl/OOSE impl/src/com/stock/servlet/AuthServlet.java:[69,62] cannot find symbol
+[ERROR]   symbol:   variable BCrypt
+[ERROR]   location: class com.stock.servlet.AuthServlet
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

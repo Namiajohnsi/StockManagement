@@ -1,0 +1,105 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.stock:StockManagement >----------------------
+[INFO] Building StockManagement 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] >>> jetty:9.4.51.v20230217:run (default-cli) > test-compile @ StockManagement >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ StockManagement ---
+[INFO] skip non existing resourceDirectory D:\OOSE1\OOSE impl\OOSE impl\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ StockManagement ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ StockManagement ---
+[INFO] skip non existing resourceDirectory D:\OOSE1\OOSE impl\OOSE impl\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ StockManagement ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< jetty:9.4.51.v20230217:run (default-cli) < test-compile @ StockManagement <<<
+[INFO] 
+[INFO] 
+[INFO] --- jetty:9.4.51.v20230217:run (default-cli) @ StockManagement ---
+[INFO] Logging initialized @6297ms to org.eclipse.jetty.util.log.Slf4jLog
+[INFO] webAppSourceDirectory not set. Trying src\main\webapp
+[INFO] webAppSourceDirectory D:\OOSE1\OOSE impl\OOSE impl\src\main\webapp does not exist. Trying D:\OOSE1\OOSE impl\OOSE impl\target\webapp-tmp
+[INFO] Reload Mechanic: automatic
+[INFO] nonBlocking:false
+[INFO] Classes = D:\OOSE1\OOSE impl\OOSE impl\target\classes
+[INFO] Configuring Jetty for project: StockManagement
+[INFO] Context path = /StockManagement
+[INFO] Tmp directory = D:\OOSE1\OOSE impl\OOSE impl\target\tmp
+[INFO] Web defaults = org/eclipse/jetty/webapp/webdefault.xml
+[INFO] Web overrides =  none
+[INFO] web.xml file = null
+[INFO] Webapp directory = D:\OOSE1\OOSE impl\OOSE impl\target\webapp-tmp
+[INFO] jetty-9.4.51.v20230217; built: 2023-02-17T08:19:37.309Z; git: b45c405e4544384de066f814ed42ae3dceacdd49; jvm 21.0.10+7-LTS
+[INFO] Scanning elapsed time=222ms
+[INFO] DefaultSessionIdManager workerName=node0
+[INFO] No SessionScavenger set, using defaults
+[INFO] node0 Scavenging every 660000ms
+[WARNING] Failed startup of context o.e.j.m.p.JettyWebAppContext@fd09e43{/StockManagement,file:///D:/OOSE1/OOSE%20impl/OOSE%20impl/target/webapp-tmp/,UNAVAILABLE}{file:///D:/OOSE1/OOSE%20impl/OOSE%20impl/target/webapp-tmp/}
+java.lang.AbstractMethodError: Receiver class com.stock.filter.AuthFilter does not define or inherit an implementation of the resolved method 'abstract void init(javax.servlet.FilterConfig)' of interface javax.servlet.Filter.
+    at org.eclipse.jetty.servlet.FilterHolder.initialize (FilterHolder.java:140)
+    at org.eclipse.jetty.servlet.ServletHandler.lambda$initialize$0 (ServletHandler.java:750)
+    at java.util.Spliterators$ArraySpliterator.forEachRemaining (Unknown Source)
+    at java.util.stream.Streams$ConcatSpliterator.forEachRemaining (Unknown Source)
+    at java.util.stream.ReferencePipeline$Head.forEach (Unknown Source)
+    at org.eclipse.jetty.servlet.ServletHandler.initialize (ServletHandler.java:774)
+    at org.eclipse.jetty.servlet.ServletContextHandler.startContext (ServletContextHandler.java:379)
+    at org.eclipse.jetty.webapp.WebAppContext.startWebapp (WebAppContext.java:1449)
+    at org.eclipse.jetty.maven.plugin.JettyWebAppContext.startWebapp (JettyWebAppContext.java:328)
+    at org.eclipse.jetty.webapp.WebAppContext.startContext (WebAppContext.java:1414)
+    at org.eclipse.jetty.server.handler.ContextHandler.doStart (ContextHandler.java:916)
+    at org.eclipse.jetty.servlet.ServletContextHandler.doStart (ServletContextHandler.java:288)
+    at org.eclipse.jetty.webapp.WebAppContext.doStart (WebAppContext.java:524)
+    at org.eclipse.jetty.maven.plugin.JettyWebAppContext.doStart (JettyWebAppContext.java:397)
+    at org.eclipse.jetty.util.component.AbstractLifeCycle.start (AbstractLifeCycle.java:73)
+    at org.eclipse.jetty.util.component.ContainerLifeCycle.start (ContainerLifeCycle.java:169)
+    at org.eclipse.jetty.util.component.ContainerLifeCycle.doStart (ContainerLifeCycle.java:117)
+    at org.eclipse.jetty.server.handler.AbstractHandler.doStart (AbstractHandler.java:97)
+    at org.eclipse.jetty.util.component.AbstractLifeCycle.start (AbstractLifeCycle.java:73)
+    at org.eclipse.jetty.util.component.ContainerLifeCycle.start (ContainerLifeCycle.java:169)
+    at org.eclipse.jetty.util.component.ContainerLifeCycle.doStart (ContainerLifeCycle.java:117)
+    at org.eclipse.jetty.server.handler.AbstractHandler.doStart (AbstractHandler.java:97)
+    at org.eclipse.jetty.util.component.AbstractLifeCycle.start (AbstractLifeCycle.java:73)
+    at org.eclipse.jetty.util.component.ContainerLifeCycle.start (ContainerLifeCycle.java:169)
+    at org.eclipse.jetty.server.Server.start (Server.java:423)
+    at org.eclipse.jetty.util.component.ContainerLifeCycle.doStart (ContainerLifeCycle.java:110)
+    at org.eclipse.jetty.server.handler.AbstractHandler.doStart (AbstractHandler.java:97)
+    at org.eclipse.jetty.server.Server.doStart (Server.java:387)
+    at org.eclipse.jetty.util.component.AbstractLifeCycle.start (AbstractLifeCycle.java:73)
+    at org.eclipse.jetty.maven.plugin.AbstractJettyMojo.startJetty (AbstractJettyMojo.java:449)
+    at org.eclipse.jetty.maven.plugin.AbstractJettyMojo.execute (AbstractJettyMojo.java:310)
+    at org.eclipse.jetty.maven.plugin.JettyRunMojo.execute (JettyRunMojo.java:150)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.DirectMethodHandleAccessor.invoke (Unknown Source)
+    at java.lang.reflect.Method.invoke (Unknown Source)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:283)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:226)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:407)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:348)
+[INFO] Started ServerConnector@4602f874{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+[INFO] Started @7814ms
+[INFO] Started Jetty Server
