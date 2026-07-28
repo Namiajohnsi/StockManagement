@@ -1,0 +1,7 @@
+﻿apache-maven-3.9.6/
+maven.zip
+.bloop/
+.metals/
+.vscode/
+target/
+*.log
