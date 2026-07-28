@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8080/StockManagement/api';
+const API_BASE = '/StockManagement/api';
 
 // Check auth token
 function checkAuth(requiredRole = null) {
